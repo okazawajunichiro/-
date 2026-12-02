@@ -1,10 +1,3 @@
-# 1. 必要なソフトとトンネルツール（localtunnel）をインストール
-!apt-get -qq install -y ffmpeg
-!pip install -q streamlit librosa numpy music21 yt-dlp
-!npm install -g -q localtunnel
-
-# 2. ウェブアプリのコード（app.py）を自動作成
-app_code = '''
 import os, tempfile, streamlit as st, yt_dlp, librosa, numpy as np
 from music21 import stream, note, pitch, chord, harmony, tempo, key, meter, clef, layout, metadata
 
@@ -190,14 +183,3 @@ if "res" in st.session_state:
     st.success(f"完了: {title} （{bpm:.1f} BPM / {k_name}）")
     st.download_button("📥 MuseScore用ファイル (.musicxml) を保存", xml_b, file_name=fname, type="primary")
     st.code(sheet)
-'''
-with open("app.py", "w", encoding="utf-8") as f:
-    f.write(app_code)
-
-# 3. パスワード（IPアドレス）を表示してウェブアプリを公開
-import urllib.request
-print("▼ 次の画面でパスワードを求められたら、下の数字を入力してください ▼")
-print("パスワード:", urllib.request.urlopen('https://ipv4.icanhazip.com').read().decode('utf8').strip())
-print("-" * 50)
-
-!streamlit run app.py & npx localtunnel --port 8501
